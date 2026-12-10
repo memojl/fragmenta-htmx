@@ -1,4 +1,4 @@
-<title>Guía · fragmenta</title>
+<title>Guía · Fragmenta</title>
 <div data-ruta="guia">
   <section>
     <h1>Guía rápida</h1>
@@ -13,6 +13,10 @@
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Componentes</button>
       <button role="tab" hx-get="/components/tab-formularios.html"
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Formularios</button>
+      <button role="tab" hx-get="/components/tab-privadas.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Privadas</button>
+      <button role="tab" hx-get="/components/tab-firebase.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Firebase</button>
       <button role="tab" hx-get="/components/tab-desarrollo.html"
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Desarrollo</button>
     </div>

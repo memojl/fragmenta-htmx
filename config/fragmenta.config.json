@@ -1,0 +1,15 @@
+{
+  "port": 3000,
+  "host": "localhost",
+  "auto": false,
+  "privadas": ["cuenta", "biblioteca", "panel"],
+  "admin": ["panel"],
+  "sesionHoras": 2,
+  "secureCookies": false,
+  "sembrarDemo": null,
+  "firebase": {
+    "databaseURL": "",
+    "credenciales": "firebase-key.json",
+    "projectId": ""
+  }
+}

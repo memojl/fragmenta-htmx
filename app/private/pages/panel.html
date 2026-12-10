@@ -1,0 +1,28 @@
+<title>Panel · Fragmenta</title>
+<div data-ruta="panel" hx-history="false">
+  <section>
+    <h1>Panel de productos</h1>
+    <p class="lead">Lo que agregues o elimines aquí se escribe en Firebase y aparece al instante en el catálogo de quien lo tenga abierto.</p>
+
+    <form class="form" hx-post="/api/productos" hx-target="#admin-msg" hx-swap="innerHTML" hx-disabled-elt="find button"
+          hx-on::after-request="if (event.detail.successful) this.reset()">
+      <label>Nombre
+        <input name="nombre" required maxlength="80">
+      </label>
+      <label>Tipo
+        <select name="tipo">{{{opciones}}}</select>
+      </label>
+      <label>Precio (USD)
+        <input name="precio" type="number" min="0" max="9999.99" step="0.01" required>
+      </label>
+      <label>Descripción
+        <input name="descripcion" maxlength="200">
+      </label>
+      <button class="btn" type="submit">Agregar producto</button>
+      <div id="admin-msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <h2>Productos</h2>
+    <div id="admin-lista">{{{lista}}}</div>
+  </section>
+</div>

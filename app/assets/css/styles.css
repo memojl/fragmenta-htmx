@@ -34,6 +34,29 @@ body:has([data-ruta="catalogo"]) #nav a[href="/catalogo"],
 body:has([data-ruta="guia"]) #nav a[href="/guia"]{color:var(--tinta);background:var(--menta);font-weight:600}
 footer{border-top:1px solid var(--borde);margin-top:5rem;padding-block:2rem;color:var(--suave);font-size:.9rem}
 
+/* menú dinámico de sesión y rutas privadas */
+#sesion{display:contents}
+#nav .salir{font:inherit;background:none;border:0;padding:.4rem .8rem;border-radius:.5rem;color:var(--suave);cursor:pointer}
+#nav .salir:hover{color:var(--tinta);background:var(--menta)}
+body:has([data-ruta="login"]) #nav a[href="/login"],
+body:has([data-ruta="cuenta"]) #nav a[href="/cuenta"],
+body:has([data-ruta="biblioteca"]) #nav a[href="/biblioteca"],
+body:has([data-ruta="panel"]) #nav a[href="/panel"]{color:var(--tinta);background:var(--menta);font-weight:600}
+.form{display:grid;gap:1rem;max-width:26rem}
+.form label{display:grid;gap:.35rem;font-weight:600}
+.form input{font:inherit;padding:.65rem .8rem;border-radius:.5rem;border:2px solid var(--borde);background:var(--blanco);color:var(--tinta)}
+.form input:focus-visible{border-color:var(--frambuesa)}
+.form select{font:inherit;padding:.65rem .8rem;border-radius:.5rem;border:2px solid var(--borde);background:var(--blanco);color:var(--tinta)}
+.form select:focus-visible{border-color:var(--frambuesa)}
+.error{color:var(--frambuesa);font-weight:600;margin:0}
+.ok{color:#1f8a5b;font-weight:600;margin:0}
+@media (prefers-color-scheme:dark){.ok{color:#6fd6a8}}
+.en-vivo{font-size:.85rem;color:var(--suave);margin:0 0 .75rem}
+.en-vivo::first-letter{color:var(--frambuesa)}
+.vacio{color:var(--suave);padding:2rem;border:2px dashed var(--borde);border-radius:.8rem;text-align:center}
+.admin-lista{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.admin-lista li{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--blanco);border:1px solid var(--borde);border-radius:.6rem;padding:.7rem 1rem}
+
 /* tipografía */
 h1,h2,h3{font-family:var(--f-titulo);line-height:1.1;letter-spacing:-.02em;margin:0 0 .6em}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;max-width:16ch}

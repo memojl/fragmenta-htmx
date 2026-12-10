@@ -1,0 +1,25 @@
+<h2>Estructura de carpetas</h2>
+<pre><code>fragmenta/
+├─ package.json             (en la raíz: npm lo exige)
+├─ README.md
+├─ config/                  toda la configuración
+│  ├─ fragmenta.config.json puerto, rutas privadas, sesión, Firebase
+│  ├─ firebase.json         hosting · reglas · emulador
+│  ├─ database.rules.json   reglas cerradas (el servidor usa credenciales de admin)
+│  ├─ serve.json            solo si usas «npx serve»
+│  └─ firebase-key.json     tu clave de cuenta de servicio (la pones tú; git la ignora)
+├─ scripts/
+│  ├─ server.js             servidor de desarrollo (Node, sin dependencias)
+│  └─ crear-admin.js        crea el primer administrador
+└─ app/                     TODO lo de la aplicación (raíz que se sirve)
+   ├─ index.html            shell: único documento completo (menú + #app)
+   ├─ assets/
+   │  ├─ css/styles.css
+   │  ├─ js/
+   │  └─ img/
+   ├─ pages/                una pantalla por archivo (fragmentos públicos)
+   │  └─ home · catalogo · guia · login · registro · 404
+   ├─ components/           piezas reutilizables (fragmentos)
+   ├─ private/pages/        cuenta · biblioteca · panel (nunca se sirven como estáticos)
+   └─ server/               db.js · datos.js · auth.js · api.js · live.js · vistas.js · util.js</code></pre>
+<p>Un fragmento no lleva <code>&lt;html&gt;</code> ni <code>&lt;body&gt;</code>. Si empieza con <code>&lt;title&gt;</code>, htmx actualiza el título de la pestaña. Lo que queda fuera de <code>app/</code> (<code>config/</code>, <code>scripts/</code>, <code>package.json</code>) nunca es accesible desde el navegador.</p>
