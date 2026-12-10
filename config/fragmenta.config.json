@@ -8,8 +8,8 @@
   "secureCookies": false,
   "sembrarDemo": null,
   "firebase": {
-    "databaseURL": "",
-    "credenciales": "firebase-key.json",
-    "projectId": ""
+    "databaseURL": "https://fragmenta-htmx-default-rtdb.firebaseio.com",
+    "credenciales": "config/firebase-key.json",
+    "projectId": "fragmenta-htmx"
   }
 }
