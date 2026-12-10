@@ -1,0 +1,11 @@
+<h2>Rutas privadas</h2>
+<p>El navegador nunca protege nada: ocultar un enlace es comodidad, la protección real la hace el servidor en cada petición. Por eso los fragmentos privados viven en <code>app/private/pages/</code>, una carpeta que no se sirve como estática.</p>
+<pre><code>1. Añade el nombre en config/fragmenta.config.json:   "privadas": ["cuenta", "biblioteca", "pedidos"]
+2. Crea app/private/pages/pedidos.html       (puede usar {{nombre}} y {{email}})
+3. Enlázala como cualquier ruta:
+
+&lt;a href="/pedidos" hx-get="/pages/pedidos.html" hx-push-url="/pedidos"&gt;Pedidos&lt;/a&gt;
+
+4. Pon hx-history="false" en la raíz del fragmento (no se guarda en el historial de htmx)</code></pre>
+<p>Sin sesión, el servidor responde <code>401</code> con la pantalla de login y <code>HX-Push-Url</code>; tras entrar, vuelve a la ruta pedida. Usuarios y sesiones viven en Firebase (<code>app/server/datos.js</code>), así que sobreviven a reinicios. En modo demo (memoria) entra con <code>demo@fragmenta.dev</code> / <code>demo1234</code>; las rutas listadas en <code>"admin"</code> (el Panel) exigen rol administrador.</p>
+<p>Defensas incluidas: cookie <code>HttpOnly</code> + <code>SameSite=Lax</code>, comprobación anti-CSRF, límite de intentos de login, token nuevo en cada login, <code>volver</code> restringido a rutas conocidas y <code>Cache-Control: no-store</code>.</p>

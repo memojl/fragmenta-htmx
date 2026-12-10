@@ -1,20 +1,20 @@
-<title>Catálogo · fragmenta</title>
+<title>Catálogo · Fragmenta</title>
 <div data-ruta="catalogo">
   <section>
     <h1>Catálogo</h1>
-    <p class="lead">Filtros, carga perezosa y modal con atributos htmx.</p>
+    <p class="lead">Productos leídos de Firebase Realtime Database. Si alguien agrega o elimina uno, la lista se actualiza sola.</p>
 
     <div class="tabs" role="tablist" hx-target="#lista" hx-swap="innerHTML">
-      <button class="activo" role="tab" hx-get="/components/catalogo-todos.html"
+      <button class="activo" role="tab" hx-get="/components/catalogo.html"
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Todos</button>
-      <button role="tab" hx-get="/components/catalogo-plantillas.html"
+      <button role="tab" hx-get="/components/catalogo.html?tipo=Plantilla"
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Plantillas</button>
-      <button role="tab" hx-get="/components/catalogo-cursos.html"
+      <button role="tab" hx-get="/components/catalogo.html?tipo=Curso"
               hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Cursos</button>
     </div>
 
-    <!-- Carga perezosa: se pide cuando entra en pantalla -->
-    <div id="lista" hx-get="/components/catalogo-todos.html" hx-trigger="revealed" hx-target="this" hx-swap="innerHTML">
+    <!-- Carga perezosa: se pide cuando entra en pantalla. El fragmento trae su propia conexión en vivo (SSE). -->
+    <div id="lista" hx-get="/components/catalogo.html" hx-trigger="revealed" hx-target="this" hx-swap="innerHTML">
       <div class="grid"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
     </div>
   </section>

@@ -1,0 +1,17 @@
+<h2>Firebase Realtime Database</h2>
+<p>Fragmenta habla con Firebase <strong>solo desde el servidor</strong> (API REST + cuenta de servicio, sin SDK ni dependencias). El navegador nunca ve claves ni toca la base de datos, así que las reglas pueden ir totalmente cerradas.</p>
+<pre><code>1. Firebase Console → Realtime Database → Crear base de datos (modo bloqueado)
+2. Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada
+   Guárdalo como config/firebase-key.json (ya está en .gitignore)
+3. En config/fragmenta.config.json:
+   "firebase": { "databaseURL": "https://TU-BASE-default-rtdb.firebaseio.com",
+                 "credenciales": "config/firebase-key.json" }
+4. Pega config/database.rules.json en la pestaña Reglas (todo cerrado)
+5. npm run crear-admin -- tu@correo.com "Tu nombre"
+6. npm run dev</code></pre>
+<p>Sin <code>databaseURL</code> arranca en memoria (los datos se pierden al reiniciar). Con el emulador: <code>firebase emulators:start --only database</code> y luego <code>FIREBASE_DATABASE_EMULATOR_HOST=localhost:9000 npm run dev</code>.</p>
+<pre><code>/usuarios/{uid}           email, nombre, rol, sal, hash (scrypt)
+/emails/{sha256(correo)}  uid  (índice único; reserva atómica del correo)
+/sesiones/{sha256(token)} uid, exp  (el token real solo está en la cookie)
+/productos/{id}           nombre, tipo, precio, descripcion, creado</code></pre>
+<p><strong>Tiempo real:</strong> el servidor mantiene una sola suscripción a <code>/productos</code> y empuja HTML ya renderizado a cada navegador por Server-Sent Events (extensión SSE de htmx). Prueba: abre el catálogo en dos ventanas y agrega un producto desde el Panel.</p>

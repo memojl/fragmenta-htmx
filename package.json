@@ -1,11 +1,12 @@
 {
-  "name": "Fragmenta",
+  "name": "fragmenta",
   "version": "0.0.1",
   "private": true,
-  "description": "Mini-framework SPA con HTML + htmx, sin JavaScript propio",
+  "description": "Mini-framework SPA con HTML + htmx y Firebase Realtime Database, sin JavaScript propio",
   "scripts": {
-    "dev": "node --watch server.js --port 4000 --open",
-    "start": "node server.js"
+    "dev": "node --watch scripts/server.js --port 4000 --open",
+    "start": "node scripts/server.js",
+    "crear-admin": "node scripts/crear-admin.js"
   },
   "engines": { "node": ">=18" }
 }

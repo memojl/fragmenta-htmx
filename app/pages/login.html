@@ -1,0 +1,19 @@
+<title>Entrar · Fragmenta</title>
+<div data-ruta="login" hx-history="false">
+  <section>
+    <h1>Entrar</h1>
+    {{{ayuda}}}
+    <form class="form" hx-post="/auth/login" hx-target="#login-msg" hx-swap="innerHTML" hx-disabled-elt="find button">
+      <input type="hidden" name="volver" value="{{volver}}">
+      <label>Correo
+        <input name="email" type="email" required autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn" type="submit">Entrar</button>
+      <div id="login-msg" role="alert" aria-live="assertive"></div>
+    </form>
+    <p>¿No tienes cuenta? <a href="/registro" hx-get="/pages/registro.html" hx-push-url="/registro">Crear cuenta</a></p>
+  </section>
+</div>
