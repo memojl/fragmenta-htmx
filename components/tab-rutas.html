@@ -1,0 +1,13 @@
+<h2>Cómo funcionan las rutas</h2>
+<p>Una ruta es una pareja <code>URL ⇄ archivo</code>: <code>/catalogo</code> carga <code>pages/catalogo.html</code>. Para crear una pantalla nueva:</p>
+<pre><code>1. Crea pages/contacto.html con &lt;title&gt; y un &lt;div data-ruta="contacto"&gt;
+2. Añade el enlace en el menú de index.html:
+
+&lt;a href="/contacto"
+   hx-get="/pages/contacto.html"
+   hx-push-url="/contacto"&gt;Contacto&lt;/a&gt;
+
+3. (Opcional) Resalta el enlace activo en css/kit.css:
+
+body:has([data-ruta="contacto"]) #nav a[href="/contacto"]{ ... }</code></pre>
+<p>Al recargar en <code>/contacto</code>, el servidor devuelve el shell y este pide el fragmento que corresponde a la URL. Las rutas que no existen muestran <code>pages/404.html</code>.</p>

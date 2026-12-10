@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragmenta</title>
+<!-- Permite que las respuestas 404/500 también se muestren (por defecto htmx las ignora) -->
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+</head>
+
+<!--
+  SHELL DE LA SPA: este es el ÚNICO documento HTML completo.
+  Config global (heredada por todo el body):
+    hx-target="#app"   las páginas se cargan dentro de <main id="app">
+    hx-swap            reemplaza el contenido y sube al inicio
+    hx-indicator       barra de progreso superior
+    hx-on::before-swap freno de seguridad: nunca inserta una página completa dentro de #app
+                       (evita el bucle de shells anidados si un fragmento devuelve index.html)
+  Cada enlace de ruta declara: href (URL real) + hx-get (fragmento) + hx-push-url (URL del navegador)
+-->
+<body hx-target="#app" hx-swap="innerHTML show:window:top" hx-indicator="#progreso"
+      hx-on::before-swap="if (/^\s*<(!doctype|html)/i.test(event.detail.serverResponse)) { event.detail.shouldSwap = false; console.error('fragmenta: ' + event.detail.pathInfo.requestPath + ' devolvió una página completa (index.html) en vez de un fragmento. URL final: ' + event.detail.xhr.responseURL + ' (si difiere de la pedida, es una redirección, posiblemente 301 guardada en la caché del navegador: prueba con la caché desactivada o en incógnito). Revisa también que el archivo exista y que el servidor responda 404 a archivos inexistentes.') }">
+
+<div id="progreso" class="progress htmx-indicator" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" hx-get="/pages/home.html" hx-push-url="/">Fragment<b>a</b></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="/"         hx-get="/pages/home.html"     hx-push-url="/">Inicio</a>
+      <a href="/catalogo" hx-get="/pages/catalogo.html" hx-push-url="/catalogo">Catálogo</a>
+      <a href="/guia"     hx-get="/pages/guia.html"     hx-push-url="/guia">Guía</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite">
+  <!-- Arranque: al abrir la app (o recargar en /catalogo) carga la página que corresponde a la URL.
+       delay:1ms hace que htmx enganche hx-on antes de pedir la página. Se reemplaza a sí mismo (hx-target="this": sin esto heredaría #app y borraría <main>). -->
+  <div hx-get="/pages/home.html" hx-trigger="load delay:1ms" hx-target="this" hx-swap="outerHTML" hx-push-url="false"
+       hx-on::config-request="event.detail.path = '/pages' + (location.pathname === '/' ? '/home' : location.pathname) + '.html'">
+    <section><div class="grid"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div></section>
+  </div>
+</main>
+
+<div id="modal"></div>
+
+<footer>
+  <div class="wrap">fragmenta · SPA con HTML + htmx, sin JavaScript propio.</div>
+</footer>
+</body>
+</html>

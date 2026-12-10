@@ -1,0 +1,12 @@
+<h2>Estructura de carpetas</h2>
+<pre><code>fragmenta/
+├─ index.html         shell: único documento completo (menú + #app)
+├─ pages/             una pantalla por archivo (fragmentos)
+│  ├─ home.html  catalogo.html  guia.html
+│  └─ 404.html
+├─ components/        piezas reutilizables (fragmentos)
+├─ css/kit.css
+├─ server.js          servidor de desarrollo (Node, sin dependencias)
+├─ fragmenta.config.json    puerto por defecto
+└─ firebase.json      rewrites para publicar en Firebase Hosting</code></pre>
+<p>Un fragmento no lleva <code>&lt;html&gt;</code> ni <code>&lt;body&gt;</code>. Si empieza con <code>&lt;title&gt;</code>, htmx actualiza el título de la pestaña.</p>

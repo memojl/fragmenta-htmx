@@ -1,0 +1,30 @@
+<title>Inicio · fragmenta</title>
+<div data-ruta="home">
+  <div class="hero">
+    <div>
+      <h1>Una SPA escrita solo con HTML</h1>
+      <p class="lead">fragmenta navega sin recargar, mantiene la URL y el botón Atrás, y carga cada pantalla como un fragmento. Sin bundler y sin una línea de JavaScript tuya.</p>
+      <div class="fila">
+        <a class="btn" href="/guia" hx-get="/pages/guia.html" hx-push-url="/guia">Leer la guía</a>
+        <a class="btn ghost" href="/catalogo" hx-get="/pages/catalogo.html" hx-push-url="/catalogo">Ver el catálogo</a>
+      </div>
+    </div>
+    <pre><code>&lt;a href="/catalogo"
+   hx-get="/pages/catalogo.html"
+   hx-push-url="/catalogo"&gt;
+  Catálogo
+&lt;/a&gt;
+
+&lt;!-- /catalogo ⇄ pages/catalogo.html --&gt;</code></pre>
+  </div>
+
+  <section>
+    <h2>Qué incluye</h2>
+    <div class="grid">
+      <div class="card"><h3>Rutas con URL real</h3><p>Cada pantalla tiene su dirección, funciona al recargar y con Atrás y Adelante.</p></div>
+      <div class="card"><h3>Componentes</h3><p>Fragmentos en <code>components/</code> que se cargan al iniciar, al hacer scroll o con un clic.</p></div>
+      <div class="card"><h3>Servidor de desarrollo</h3><p>Un archivo, sin dependencias, con el puerto que elijas y reserva automática si está ocupado.</p></div>
+      <div class="card"><h3>Página 404</h3><p>Las rutas inexistentes muestran una pantalla propia dentro de la app.</p></div>
+    </div>
+  </section>
+</div>

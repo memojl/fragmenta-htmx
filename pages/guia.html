@@ -1,0 +1,21 @@
+<title>Guía · fragmenta</title>
+<div data-ruta="guia">
+  <section>
+    <h1>Guía rápida</h1>
+    <p class="lead">Las piezas del kit, una por pestaña.</p>
+
+    <div class="tabs" role="tablist" hx-target="#panel" hx-swap="innerHTML">
+      <button class="activo" role="tab" hx-get="/components/tab-estructura.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Estructura</button>
+      <button role="tab" hx-get="/components/tab-rutas.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Rutas</button>
+      <button role="tab" hx-get="/components/tab-componentes.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Componentes</button>
+      <button role="tab" hx-get="/components/tab-formularios.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Formularios</button>
+      <button role="tab" hx-get="/components/tab-desarrollo.html"
+              hx-on::after-request="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));this.classList.add('activo')">Desarrollo</button>
+    </div>
+    <div id="panel" hx-get="/components/tab-estructura.html" hx-trigger="load" hx-target="this" hx-swap="innerHTML"></div>
+  </section>
+</div>

@@ -1,0 +1,10 @@
+<!-- Cerrar = reemplazar #modal por un fragmento vacío. Escape y clic fuera también cierran. -->
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-t"
+     hx-get="/components/vacio.html" hx-target="#modal" hx-swap="innerHTML"
+     hx-trigger="keyup[key=='Escape'] from:body, click target:.modal">
+  <div hx-disinherit="*">
+    <h2 id="m-t">Detalle del producto</h2>
+    <p>Este panel es un archivo HTML. Cámbialo por la respuesta de tu servidor y obtienes un detalle real por producto.</p>
+    <button class="btn" hx-get="/components/vacio.html" hx-target="#modal" hx-swap="innerHTML">Cerrar</button>
+  </div>
+</div>

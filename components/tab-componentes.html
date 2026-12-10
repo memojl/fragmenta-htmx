@@ -1,0 +1,13 @@
+<h2>Componentes</h2>
+<p>Un componente es un fragmento que se pide cuando hace falta. Tres patrones cubren casi todo:</p>
+<pre><code>&lt;!-- 1. Al cargar la página --&gt;
+&lt;div hx-get="/components/banner.html" hx-trigger="load"
+     hx-target="this"&gt;&lt;/div&gt;
+
+&lt;!-- 2. Al llegar con el scroll --&gt;
+&lt;div hx-get="/components/resenas.html" hx-trigger="revealed"
+     hx-target="this"&gt;&lt;/div&gt;
+
+&lt;!-- 3. Al hacer clic --&gt;
+&lt;button hx-get="/components/detalle.html" hx-target="#modal"&gt;Ver&lt;/button&gt;</code></pre>
+<p>Regla del kit: el <code>&lt;body&gt;</code> apunta todo a <code>#app</code>. Cualquier elemento que cargue contenido <em>en su sitio</em> (<code>load</code>, <code>revealed</code>, pestañas, modal) debe declarar su propio <code>hx-target</code>; si no, reemplazaría la página entera.</p>

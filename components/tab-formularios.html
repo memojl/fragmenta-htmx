@@ -1,0 +1,9 @@
+<h2>Formularios</h2>
+<p>Para enviar datos necesitas un servidor que responda con HTML (Node, Python, PHP, Cloud Functions…). El front no cambia:</p>
+<pre><code>&lt;form hx-post="/api/contacto" hx-target="#resultado" hx-swap="innerHTML"
+      hx-disabled-elt="find button"&gt;
+  &lt;input name="email" type="email" required&gt;
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id="resultado" aria-live="polite"&gt;&lt;/div&gt;</code></pre>
+<p>El servidor responde con un fragmento, por ejemplo <code>&lt;p&gt;Listo, te escribimos pronto.&lt;/p&gt;</code>, y htmx lo coloca en <code>#resultado</code>.</p>
