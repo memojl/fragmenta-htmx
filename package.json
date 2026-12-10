@@ -1,5 +1,5 @@
 {
-  "name": "Fragmenta",
+  "name": "fragmenta",
   "version": "0.0.1",
   "private": true,
   "description": "Mini-framework SPA con HTML + htmx, sin JavaScript propio",
@@ -7,5 +7,5 @@
     "dev": "node --watch server.js --port 4000 --open",
     "start": "node server.js"
   },
-  "engines": { "node": "26.0.0" }
+  "engines": { "node": ">=18" }
 }
