@@ -1,4 +1,6 @@
 node_modules/
+dist/
+.vite/
 config/firebase-key.json
 firebase-key.json
 *-firebase-adminsdk-*.json
@@ -7,3 +9,4 @@ firebase-key.json
 
 #Misc
 _docs
+package-lock.json

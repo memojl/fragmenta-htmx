@@ -4,8 +4,8 @@
 // La contraseña se pide por teclado (oculta) o se toma de la variable ADMIN_PASSWORD.
 const fs = require('fs');
 const path = require('path');
-const { crearDb } = require('../app/server/db');
-const datos = require('../app/server/datos');
+const { crearDb } = require('../src/core/db');
+const datos = require('../src/services/datos');
 
 const RAIZ = path.join(__dirname, '..');
 const [correo, ...resto] = process.argv.slice(2);

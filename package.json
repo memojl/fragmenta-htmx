@@ -2,11 +2,18 @@
   "name": "fragmenta",
   "version": "0.0.1",
   "private": true,
-  "description": "Mini-framework SPA con HTML + htmx y Firebase Realtime Database, sin JavaScript propio",
+  "description": "Mini-framework SPA con HTML + htmx y Firebase Realtime Database, empaquetado con Vite",
   "scripts": {
-    "dev": "node --watch scripts/server.js --port 4000 --open",
+    "dev": "vite --port 4000 --open",
+    "build": "vite build",
+    "preview": "vite preview",
     "start": "node scripts/server.js",
     "crear-admin": "node scripts/crear-admin.js"
+  },
+  "devDependencies": {
+    "htmx-ext-sse": "2.2.3",
+    "htmx.org": "2.0.4",
+    "vite": "^6.0.0"
   },
   "engines": { "node": ">=18" }
 }

@@ -1,7 +1,7 @@
 {
   "hosting": {
-    "public": "../app",
-    "ignore": ["server/**", "private/**", "**/.*", "**/node_modules/**"],
+    "public": "../dist",
+    "ignore": ["pages/private/**", "**/.*", "**/node_modules/**"],
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
   },
   "database": { "rules": "database.rules.json" },

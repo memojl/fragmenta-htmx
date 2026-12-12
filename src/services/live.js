@@ -1,7 +1,7 @@
 // Tiempo real: UNA suscripción a Firebase (/productos) compartida por todos los navegadores conectados.
 // Cuando algo cambia, se vuelve a leer la lista y se empuja HTML ya renderizado por Server-Sent Events.
 const datos = require('./datos');
-const vistas = require('./vistas');
+const vistas = require('../core/vistas');
 
 const MAX_CLIENTES = 200;
 const clientes = new Set(); // { res, tipo }

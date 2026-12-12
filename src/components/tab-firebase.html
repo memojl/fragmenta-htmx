@@ -8,7 +8,7 @@
                  "credenciales": "config/firebase-key.json" }
 4. Pega config/database.rules.json en la pestaña Reglas (todo cerrado)
 5. npm run crear-admin -- tu@correo.com "Tu nombre"
-6. npm run dev</code></pre>
+6. npm run dev        (producción: npm run build y npm start)</code></pre>
 <p>Sin <code>databaseURL</code> arranca en memoria (los datos se pierden al reiniciar). Con el emulador: <code>firebase emulators:start --only database</code> y luego <code>FIREBASE_DATABASE_EMULATOR_HOST=localhost:9000 npm run dev</code>.</p>
 <pre><code>/usuarios/{uid}           email, nombre, rol, sal, hash (scrypt)
 /emails/{sha256(correo)}  uid  (índice único; reserva atómica del correo)

@@ -1,0 +1,10 @@
+<h2>Vite: desarrollo y build</h2>
+<p>Necesitas Node 18 o superior y <code>npm install</code> una vez. Vite sirve la app con recarga en caliente y las rutas dinámicas (login, API, tiempo real) siguen funcionando.</p>
+<pre><code>npm run dev                      # desarrollo (puerto de la configuración)
+npm run dev -- --port 4000       # eliges el puerto
+PORT=5000 npm run dev            # con variable de entorno
+npm run build                    # genera dist/ (CSS y JS con hash)
+npm run preview                  # prueba el build con Vite
+npm start                        # producción: dist/ + rutas dinámicas (Node)</code></pre>
+<p>Prioridad del puerto: <code>--port</code>, luego <code>PORT</code>, luego <code>config/fragmenta.config.json</code> y por último 3000. Con <code>"auto": true</code> en esa configuración, si el puerto está ocupado prueba el siguiente.</p>
+<p>Al editar un archivo de <code>src/core/</code>, <code>src/services/</code> o <code>src/rutas.js</code>, el servidor de desarrollo se reinicia solo; al editar un fragmento HTML, el navegador se recarga.</p>

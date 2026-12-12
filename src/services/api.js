@@ -2,8 +2,8 @@
 // Cada escritura en Firebase dispara automáticamente la actualización en vivo del catálogo (live.js).
 const auth = require('./auth');
 const datos = require('./datos');
-const vistas = require('./vistas');
-const { responder, escapar } = require('./util');
+const vistas = require('../core/vistas');
+const { responder, escapar } = require('../core/util');
 
 async function crear(req, res) {
   if (req.method !== 'POST') return responder(res, 405, '', { Allow: 'POST' });

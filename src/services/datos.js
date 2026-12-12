@@ -4,13 +4,13 @@
 //   /sesiones/{sha256(token)} { uid, exp }            (el token real solo existe en la cookie)
 //   /productos/{id}          { nombre, tipo, precio, descripcion, creado }
 const crypto = require('crypto');
-const { validarRuta } = require('./db');
+const { validarRuta } = require('../core/db');
 
 let db = null;
 const iniciar = (instancia) => { db = instancia; };
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
-const TIPOS = ['Plantilla', 'Curso']; // si añades uno, añade también su pestaña en app/pages/catalogo.html
+const TIPOS = ['Plantilla', 'Curso']; // si añades uno, añade también su pestaña en src/pages/catalogo.html
 const normalizarEmail = (e) => String(e).trim().toLowerCase().slice(0, 200);
 const hashClave = (clave, sal) => new Promise((ok, fallo) =>
   crypto.scrypt(String(clave).slice(0, 200), sal, 64, (e, k) => (e ? fallo(e) : ok(k))));

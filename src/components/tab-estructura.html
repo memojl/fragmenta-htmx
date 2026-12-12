@@ -1,0 +1,30 @@
+<h2>Estructura de carpetas</h2>
+<pre><code>fragmenta/
+├─ index.html               shell: único documento completo (menú + #app)
+├─ package.json             (en la raíz: npm lo exige)
+├─ vite.config.mjs          Vite: salida dist/ (en la raíz, donde Vite la busca)
+├─ dist/                    el build de Vite (se genera; no se edita)
+├─ README.md
+├─ config/                  toda la configuración
+│  ├─ fragmenta.config.json puerto, rutas privadas, sesión, Firebase
+│  ├─ firebase.json         hosting · reglas · emulador
+│  ├─ database.rules.json   reglas cerradas (el servidor usa credenciales de admin)
+│  ├─ serve.json            solo si usas «npx serve»
+│  └─ firebase-key.json     tu clave de cuenta de servicio (la pones tú; git la ignora)
+├─ scripts/
+│  ├─ server.js             servidor de producción: dist/ + rutas dinámicas (Node, sin dependencias)
+│  ├─ vite-plugin.js        conecta Vite con src/ (auth, API, tiempo real)
+│  └─ crear-admin.js        crea el primer administrador
+└─ src/                     TODO el código de la aplicación
+   ├─ rutas.js              rutas dinámicas: auth, API, tiempo real, fragmentos privados
+   ├─ assets/
+   │  ├─ css/styles.css
+   │  ├─ js/                main.js · htmx.js (arranque de htmx)
+   │  └─ img/
+   ├─ pages/                una pantalla por archivo (fragmentos)
+   │  ├─ home · catalogo · guia · login · registro · 404
+   │  └─ private/           cuenta · biblioteca · panel (nunca se sirven como estáticos)
+   ├─ components/           piezas reutilizables (fragmentos)
+   ├─ core/                 base: util.js · db.js · vistas.js
+   └─ services/             lógica: datos.js · auth.js · api.js · live.js · usuarios.js</code></pre>
+<p>Un fragmento no lleva <code>&lt;html&gt;</code> ni <code>&lt;body&gt;</code>. Si empieza con <code>&lt;title&gt;</code>, htmx actualiza el título de la pestaña. Lo que queda fuera de <code>src/</code> e <code>index.html</code> (<code>config/</code>, <code>scripts/</code>, <code>package.json</code>) nunca es accesible desde el navegador.</p>

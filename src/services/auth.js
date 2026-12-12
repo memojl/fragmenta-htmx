@@ -3,7 +3,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { render, responder, escapar } = require('./util');
+const { render, responder, escapar } = require('../core/util');
 const datos = require('./datos');
 
 const COOKIE = '__session'; // nombre obligatorio si usas Firebase Hosting + Functions
